@@ -6,6 +6,14 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
+# Virtual environments & caches
 .venv
 .mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+
+# Local secrets & databases
+.env
+*.db
+*.sqlite3
