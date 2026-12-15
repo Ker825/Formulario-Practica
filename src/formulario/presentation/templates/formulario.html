@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de contacto{% endblock %}
+{% block meta_description %}Registra tus datos de contacto en el sistema.{% endblock %}
+{% block section_title %}Nuevo contacto{% endblock %}
+
+{% block subnav_actions %}
+    {% if admin_usuario %}
+        <a href="/admin/contactos" class="apple-link min-h-[44px] inline-flex items-center text-[14px] tracking-[-0.224px]">
+            Ver registros
+        </a>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-[640px] mx-auto">
+    <div class="mb-8">
+        <h1 class="font-display text-[34px] sm:text-[40px] font-semibold leading-[1.1] tracking-[-0.28px] text-ink-primary">
+            Registro de contacto
+        </h1>
+        <p class="mt-2 text-[17px] font-normal text-ink-muted text-pretty">
+            Completa tus datos para guardar el registro.
+        </p>
+    </div>
+
+    <section class="apple-card p-6 sm:p-8">
+        {% if error_mensaje %}
+        <div role="alert" class="mb-6 rounded-[8px] border border-status-error bg-status-error/10 px-4 py-3 text-[14px] text-status-error-text">
+            {{ error_mensaje }}
+        </div>
+        {% endif %}
+
+        <p id="error-cliente" role="alert" hidden class="mb-6 rounded-[8px] border border-status-error bg-status-error/10 px-4 py-3 text-[14px] text-status-error-text"></p>
+
+        <form action="/contactos" method="post" id="formulario-contacto" class="space-y-6" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <div>
+                <label for="nombre" class="block text-[14px] font-semibold text-ink-primary mb-2">
+                    Nombre <span class="text-status-error-text" aria-hidden="true">*</span>
+                </label>
+                <input
+                    type="text"
+                    name="nombre"
+                    id="nombre"
+                    maxlength="100"
+                    required
+                    autocomplete="name"
+                    aria-invalid="false"
+                    data-error="error-nombre"
+                    value="{{ valores.nombre or '' }}"
+                    placeholder="Tu nombre completo"
+                    class="apple-input"
+                >
+                <p id="error-nombre" hidden class="mt-2 text-[14px] text-status-error-text"></p>
+            </div>
+
+            <div>
+                <label for="email" class="block text-[14px] font-semibold text-ink-primary mb-2">
+                    Correo electrónico
+                </label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    maxlength="254"
+                    autocomplete="email"
+                    aria-invalid="false"
+                    value="{{ valores.email or '' }}"
+                    placeholder="nombre@ejemplo.com"
+                    class="apple-input"
+                >
+            </div>
+
+            <fieldset>
+                <legend class="block text-[14px] font-semibold text-ink-primary mb-3">Sexo</legend>
+                <div class="flex flex-wrap gap-3">
+                    {% for opcion in opciones_sexo %}
+                    <label class="apple-radio-pill">
+                        <input
+                            type="radio"
+                            name="sexo"
+                            value="{{ opcion }}"
+                            {% if valores.sexo == opcion %}checked{% endif %}
+                            class="accent-primary"
+                        >
+                        <span>{{ opcion }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <div>
+                <label for="intereses" class="block text-[14px] font-semibold text-ink-primary mb-2">
+                    Intereses
+                </label>
+                <select name="intereses" id="intereses" class="apple-input">
+                    <option value="">Selecciona una opción</option>
+                    {% for opcion in opciones_interes %}
+                    <option value="{{ opcion }}" {% if valores.intereses == opcion %}selected{% endif %}>
+                        {{ opcion }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="telefono" class="block text-[14px] font-semibold text-ink-primary mb-2">
+                    Teléfono (10 dígitos)
+                </label>
+                <input
+                    type="tel"
+                    name="telefono"
+                    id="telefono"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    maxlength="10"
+                    aria-invalid="false"
+                    data-error="error-telefono"
+                    value="{{ valores.telefono or '' }}"
+                    placeholder="5512345678"
+                    class="apple-input tabular-nums"
+                >
+                <p id="error-telefono" hidden class="mt-2 text-[14px] text-status-error-text"></p>
+            </div>
+
+            <div>
+                <label for="mensaje" class="block text-[14px] font-semibold text-ink-primary mb-2">
+                    Mensaje
+                </label>
+                <textarea
+                    name="mensaje"
+                    id="mensaje"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Escribe un mensaje breve"
+                    class="apple-input"
+                >{{ valores.mensaje or '' }}</textarea>
+            </div>
+
+            <div class="pt-2 flex items-center justify-end">
+                <button
+                    type="submit"
+                    id="btn-enviar"
+                    data-loading-text="Registrando..."
+                    class="apple-btn-primary w-full sm:w-auto"
+                >
+                    Registrar contacto
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/formulario.js') }}" defer></script>
+{% endblock %}

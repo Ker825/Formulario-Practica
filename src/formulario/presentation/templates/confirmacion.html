@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Datos recibidos{% endblock %}
+{% block section_title %}Confirmación{% endblock %}
+
+{% block content %}
+<div class="max-w-[640px] mx-auto">
+    <section class="apple-card p-6 sm:p-8 space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-status-success/50 bg-status-success/10 px-4 py-1.5 text-[14px] font-semibold text-status-success">
+            <span>Registro guardado</span>
+        </div>
+
+        <div>
+            <h1 class="font-display text-[34px] font-semibold leading-[1.1] tracking-[-0.28px] text-ink-primary">
+                Datos recibidos
+            </h1>
+            <p class="mt-2 text-[17px] text-ink-muted text-pretty">
+                Tu información se guardó correctamente en el sistema.
+            </p>
+        </div>
+
+        <dl class="divide-y divide-white/10 border-t border-b border-white/10 text-[17px]">
+            <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink-muted">Nombre</dt>
+                <dd class="font-semibold text-ink-primary text-right">{{ contacto.nombre }}</dd>
+            </div>
+            {% if contacto.email %}
+            <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink-muted">Correo</dt>
+                <dd class="text-ink-primary text-right break-all">{{ contacto.email }}</dd>
+            </div>
+            {% endif %}
+            {% if contacto.sexo %}
+            <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink-muted">Sexo</dt>
+                <dd class="text-ink-primary text-right">{{ contacto.sexo }}</dd>
+            </div>
+            {% endif %}
+            {% if contacto.intereses %}
+            <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink-muted">Intereses</dt>
+                <dd class="text-ink-primary text-right">{{ contacto.intereses }}</dd>
+            </div>
+            {% endif %}
+            {% if contacto.telefono %}
+            <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink-muted">Teléfono</dt>
+                <dd class="text-ink-primary text-right tabular-nums">{{ contacto.telefono }}</dd>
+            </div>
+            {% endif %}
+            {% if contacto.mensaje %}
+            <div class="py-3 flex flex-col gap-1">
+                <dt class="text-ink-muted">Mensaje</dt>
+                <dd class="text-ink-primary whitespace-pre-wrap break-words">{{ contacto.mensaje }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="/" class="apple-btn-primary">Registrar otro contacto</a>
+            {% if admin_usuario %}
+            <a href="/admin/contactos" class="apple-btn-secondary">Ver registros</a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

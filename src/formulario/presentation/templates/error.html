@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }}{% endblock %}
+{% block section_title %}Aviso{% endblock %}
+
+{% block content %}
+<div class="max-w-[540px] mx-auto">
+    <section class="apple-card p-6 sm:p-8 space-y-5">
+        <h1 class="font-display text-[34px] font-semibold leading-[1.1] tracking-[-0.28px] text-ink-primary">
+            {{ titulo }}
+        </h1>
+        <p class="text-[17px] text-ink-muted">{{ mensaje }}</p>
+        <div class="pt-2">
+            <a href="{{ volver_url }}" class="apple-btn-primary">{{ volver_texto }}</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

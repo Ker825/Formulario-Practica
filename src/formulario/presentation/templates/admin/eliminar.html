@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar contacto #{{ contacto.id }}{% endblock %}
+{% block section_title %}Confirmar eliminación{% endblock %}
+
+{% block subnav_actions %}
+<a href="/admin/contactos" class="apple-link min-h-[44px] inline-flex items-center text-[14px]">
+    Volver a la lista
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-[540px] mx-auto">
+    <section class="apple-card p-6 sm:p-8 space-y-6">
+        <div class="inline-flex items-center rounded-full border border-status-error/50 bg-status-error/10 px-4 py-1.5 text-[14px] font-semibold text-status-error-text">
+            Acción irreversible
+        </div>
+
+        <div>
+            <h1 class="font-display text-[34px] font-semibold leading-[1.1] tracking-[-0.28px] text-ink-primary">
+                Eliminar contacto
+            </h1>
+            <p class="mt-3 text-[17px] text-ink-muted text-pretty">
+                ¿Deseas eliminar permanentemente a
+                <strong class="font-semibold text-ink-primary">{{ contacto.nombre }}</strong>
+                (<span class="tabular-nums">ID #{{ contacto.id }}</span>)?
+            </p>
+        </div>
+
+        <form action="/admin/contactos/{{ contacto.id }}/eliminar" method="post" data-loading-form class="flex flex-wrap items-center gap-3 pt-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" data-loading-text="Eliminando..." class="apple-btn-destructive">
+                Eliminar contacto
+            </button>
+            <a href="/admin/contactos" class="apple-btn-secondary">Cancelar</a>
+        </form>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/formulario.js') }}" defer></script>
+{% endblock %}

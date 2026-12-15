@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Sistema de registro y administración de contactos.{% endblock %}">
+    <meta name="theme-color" content="#000000">
+    <title>{% block title %}Formulario de Contactos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+</head>
+<body class="bg-surface-canvas text-ink-primary min-h-screen flex flex-col">
+    <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+    {% set path = request.url.path if request is defined else "" %}
+    <nav class="bg-surface-black h-[44px] w-full border-b border-white/10" aria-label="Navegación principal">
+        <div class="max-w-[980px] mx-auto h-full px-4 flex items-center justify-between text-[12px] font-normal tracking-[-0.12px]">
+            <a href="/" class="min-h-[44px] inline-flex items-center text-ink-primary hover:text-ink-muted transition-colors font-semibold">
+                Contactos
+            </a>
+            <div class="flex items-center gap-6">
+                <a
+                    href="/"
+                    {% if path == "/" %}aria-current="page"{% endif %}
+                    class="min-h-[44px] inline-flex items-center transition-colors {% if path == '/' %}text-ink-primary font-semibold{% else %}text-ink-muted hover:text-ink-primary{% endif %}"
+                >
+                    Formulario
+                </a>
+                {% if admin_usuario %}
+                    <a
+                        href="/admin/contactos"
+                        {% if path.startswith("/admin") %}aria-current="page"{% endif %}
+                        class="min-h-[44px] inline-flex items-center transition-colors {% if path.startswith('/admin') %}text-ink-primary font-semibold{% else %}text-ink-muted hover:text-ink-primary{% endif %}"
+                    >
+                        Panel admin
+                    </a>
+                {% else %}
+                    <a
+                        href="/login"
+                        {% if path == "/login" %}aria-current="page"{% endif %}
+                        class="min-h-[44px] inline-flex items-center transition-colors {% if path == '/login' %}text-ink-primary font-semibold{% else %}text-ink-muted hover:text-ink-primary{% endif %}"
+                    >
+                        Admin
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <header class="apple-subnav sticky top-0 z-20 min-h-[52px] w-full">
+        <div class="max-w-[980px] mx-auto min-h-[52px] px-4 py-1 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-display text-[21px] font-semibold leading-[1.19] tracking-[0.231px] text-ink-primary">
+                {% block section_title %}Contacto{% endblock %}
+            </span>
+            <div class="flex items-center gap-3">
+                {% block subnav_actions %}{% endblock %}
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-1 w-full max-w-[980px] mx-auto px-4 py-12 focus:outline-none">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-surface-tile-3 w-full border-t border-white/10 py-8 mt-auto">
+        <div class="max-w-[980px] mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] leading-[1.4] tracking-[-0.12px] text-ink-subtle">
+            <p>Sistema de registro de contactos</p>
+            <p>Gestión privada de registros</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
